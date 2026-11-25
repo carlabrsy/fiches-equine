@@ -286,6 +286,24 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
 .drug-row .drug-info { font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
 .drug-row .drug-dose { font-weight: 600; color: var(--accent); }
 
+/* ND lookup */
+.nd-section { margin: 12px 16px 6px; }
+.nd-section h3 { font-size: 0.95rem; margin: 0 0 8px; color: var(--accent); cursor: pointer; }
+.nd-section h3::before { content: '\25B6'; font-size: 0.7rem; margin-right: 6px; display: inline-block; transition: transform .2s; }
+.nd-section.open h3::before { transform: rotate(90deg); }
+.nd-grid { display: none; }
+.nd-section.open .nd-grid { display: block; }
+.nd-row {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  padding: 5px 12px; margin-bottom: 3px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 6px; font-size: 0.82rem;
+}
+.nd-name { font-weight: 700; }
+.nd-arrow { color: var(--text-muted); font-size: 0.75rem; }
+.nd-mol { color: var(--text); }
+.nd-cat { font-size: 0.7rem; color: var(--text-muted); margin-left: auto; background: var(--accent-light); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+
 /* Calc page */
 .calc-header {
   position: sticky; top: 0; z-index: 100;
@@ -351,9 +369,10 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
       <h1>Pharmacologie</h1>
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="pharmaSearch" placeholder="Rechercher un medicament...">
+        <input type="search" id="pharmaSearch" placeholder="Rechercher (molecule ou nom commercial)...">
       </div>
     </div>
+    <div id="ndSection"></div>
     <div id="pharmaList"></div>
   </div>
 
@@ -2055,11 +2074,144 @@ const DRUGS=[
 {cat:"Urgences / Reanimation",name:"Doxapram",dmin:0.5,dmax:1.0,unit:"mg/kg",route:"IV",freq:"",conc:20,pres:"20 mg/mL",notes:"Stimulant respiratoire neonatal."},
 // DIVERS
 {cat:"Divers",name:"Pergolide",dmin:0.002,dmax:0.002,unit:"mg/kg",route:"PO",freq:"q24h",conc:0,pres:"Comprimes",notes:"PPID (Cushing). Ajuster selon ACTH."},
-{cat:"Divers",name:"Phenytoine",dmin:20,dmax:20,unit:"mg/kg",route:"IV",freq:"",conc:0,pres:"Phenytoine (2 g/100kg, 10 g)",notes:"Tachycardie ventriculaire."}
+{cat:"Divers",name:"Phenytoine",dmin:20,dmax:20,unit:"mg/kg",route:"IV",freq:"",conc:0,pres:"Phenytoine (2 g/100kg, 10 g)",notes:"Tachycardie ventriculaire."},
+// OPHTALMOLOGIE
+{cat:"Ophtalmologie",name:"Atropine collyre 1%",dmin:0,dmax:0,unit:"gouttes",route:"topique oculaire",freq:"q6-12h",conc:0,pres:"Atropine 1% collyre",notes:"Mydriase (uveite). 1 gtte q6h debut puis espacer. CI glaucome."},
+{cat:"Ophtalmologie",name:"Chloramphenicol pommade",dmin:0,dmax:0,unit:"application",route:"topique oculaire",freq:"q6-8h",conc:0,pres:"Ophtalon 1%",notes:"ATB large spectre. Pommade ophtalmique."},
+{cat:"Ophtalmologie",name:"Ciprofloxacine collyre",dmin:0,dmax:0,unit:"gouttes",route:"topique oculaire",freq:"q2-6h",conc:0,pres:"Ciloxan 0.3%",notes:"ATB fluoroquinolone. Ulceres infectes, keratite bacterienne."},
+{cat:"Ophtalmologie",name:"Dexameth.+Neomycine+Polymyxine B",dmin:0,dmax:0,unit:"gouttes",route:"topique oculaire",freq:"q6-12h",conc:0,pres:"Maxidrol collyre/pommade",notes:"Corticoide + ATB topique. CI absolue si ulcere corneen! Uveite non infectieuse."},
+{cat:"Ophtalmologie",name:"Gel lubrifiant (carbomere)",dmin:0,dmax:0,unit:"application",route:"topique oculaire",freq:"q4-6h",conc:0,pres:"Ocrygel / Lacryvisc",notes:"Protection corneenne. Humidification. Paralysie faciale, AG."},
+{cat:"Ophtalmologie",name:"Indometacine collyre",dmin:0,dmax:0,unit:"gouttes",route:"topique oculaire",freq:"q6h",conc:0,pres:"Indocollyre 0.1%",notes:"AINS topique. Uveite, douleur oculaire. Compatible avec ulcere."},
+{cat:"Ophtalmologie",name:"Serum autologue",dmin:0,dmax:0,unit:"gouttes",route:"topique oculaire",freq:"q1-2h",conc:0,pres:"Sang centrifuge du patient",notes:"Anti-collagenases +++. Ulcere melting. Conservation refrigeree 48h max."},
+{cat:"Ophtalmologie",name:"Tobramycine collyre",dmin:0,dmax:0,unit:"gouttes",route:"topique oculaire",freq:"q4-6h",conc:0,pres:"Tobrex 0.3%",notes:"ATB aminoside topique. Gram-."},
+{cat:"Ophtalmologie",name:"Voriconazole collyre",dmin:0,dmax:0,unit:"gouttes",route:"topique oculaire",freq:"q2-4h",conc:0,pres:"Voriconazole 1% (preparation magistrale)",notes:"Antifongique. Keratite fongique. Preparation magistrale pharmacie."}
+];
+
+const ND_MAP=[
+// Anti-inflammatoires
+{nd:"Calmagine",mol:"Dipyrone (Noramidopyrine)",cat:"Anti-inflammatoires"},
+{nd:"Dexadrezon",mol:"Dexamethasone",cat:"Anti-inflammatoires"},
+{nd:"Dexafort",mol:"Dexamethasone retard (IM)",cat:"Anti-inflammatoires"},
+{nd:"Dexalone",mol:"Dexamethasone",cat:"Anti-inflammatoires"},
+{nd:"Dipyralgine",mol:"Dipyrone (Noramidopyrine)",cat:"Anti-inflammatoires"},
+{nd:"Diurizone",mol:"Dexamethasone + HCTZ",cat:"Anti-inflammatoires"},
+{nd:"Equipalazone",mol:"Phenylbutazone",cat:"Anti-inflammatoires"},
+{nd:"Equioxx",mol:"Firocoxib",cat:"Anti-inflammatoires"},
+{nd:"Equisolon",mol:"Prednisolone",cat:"Anti-inflammatoires"},
+{nd:"Finadyne",mol:"Flunixine meglumine",cat:"Anti-inflammatoires"},
+{nd:"Genixine",mol:"Flunixine meglumine",cat:"Anti-inflammatoires"},
+{nd:"Ketofen",mol:"Ketoprofene",cat:"Anti-inflammatoires"},
+{nd:"Ketodolor",mol:"Ketoprofene",cat:"Anti-inflammatoires"},
+{nd:"Loxicom",mol:"Meloxicam",cat:"Anti-inflammatoires"},
+{nd:"Meflosyl",mol:"Flunixine meglumine",cat:"Anti-inflammatoires"},
+{nd:"Metacam",mol:"Meloxicam",cat:"Anti-inflammatoires"},
+{nd:"Phenylarthrite",mol:"Phenylbutazone",cat:"Anti-inflammatoires"},
+{nd:"Previcox",mol:"Firocoxib",cat:"Anti-inflammatoires"},
+{nd:"Rheumocam",mol:"Meloxicam",cat:"Anti-inflammatoires"},
+// Sedation / Analgesie
+{nd:"Calmivet",mol:"Acepromazine",cat:"Sedation / Analgesie"},
+{nd:"Dolorex",mol:"Butorphanol",cat:"Sedation / Analgesie"},
+{nd:"Domosedan",mol:"Detomidine",cat:"Sedation / Analgesie"},
+{nd:"Rompun",mol:"Xylazine",cat:"Sedation / Analgesie"},
+{nd:"Sedivet",mol:"Romifidine",cat:"Sedation / Analgesie"},
+{nd:"Torbugesic",mol:"Butorphanol",cat:"Sedation / Analgesie"},
+{nd:"Vetranquil",mol:"Acepromazine",cat:"Sedation / Analgesie"},
+// Anesthesie
+{nd:"Hypnovel",mol:"Midazolam",cat:"Anesthesie"},
+{nd:"Imalgene",mol:"Ketamine",cat:"Anesthesie"},
+{nd:"Ketamidor",mol:"Ketamine",cat:"Anesthesie"},
+{nd:"PropoVet",mol:"Propofol",cat:"Anesthesie"},
+{nd:"Valium",mol:"Diazepam",cat:"Anesthesie"},
+// Antibiotiques
+{nd:"Avemix",mol:"Trimethoprime-Sulfamides",cat:"Antibiotiques"},
+{nd:"Baytril",mol:"Enrofloxacine",cat:"Antibiotiques"},
+{nd:"Borgal",mol:"Trimethoprime-Sulfamides",cat:"Antibiotiques"},
+{nd:"Carbesia",mol:"Imidocarbe",cat:"Antibiotiques"},
+{nd:"Depocilline",mol:"Penicilline procaine",cat:"Antibiotiques"},
+{nd:"Doxyval",mol:"Doxycycline",cat:"Antibiotiques"},
+{nd:"Duplocilline",mol:"Penicilline procaine+benzathine",cat:"Antibiotiques"},
+{nd:"Excenel",mol:"Ceftiofur",cat:"Antibiotiques"},
+{nd:"Flagyl",mol:"Metronidazole",cat:"Antibiotiques"},
+{nd:"G4",mol:"Gentamicine",cat:"Antibiotiques"},
+{nd:"Marbox",mol:"Marbofloxacine",cat:"Antibiotiques"},
+{nd:"Mynocine",mol:"Minocycline",cat:"Antibiotiques"},
+{nd:"Ronaxan",mol:"Doxycycline",cat:"Antibiotiques"},
+{nd:"Shotapen",mol:"Penicilline procaine+benzathine",cat:"Antibiotiques"},
+{nd:"Vetrigen",mol:"Gentamicine",cat:"Antibiotiques"},
+// Antiparasitaires
+{nd:"Equest",mol:"Moxidectine",cat:"Antiparasitaires"},
+{nd:"Equimax",mol:"Ivermectine + Praziquantel",cat:"Antiparasitaires"},
+{nd:"Eqvalan",mol:"Ivermectine",cat:"Antiparasitaires"},
+{nd:"Furexel",mol:"Ivermectine",cat:"Antiparasitaires"},
+{nd:"Panacur",mol:"Fenbendazole",cat:"Antiparasitaires"},
+{nd:"Strongid",mol:"Pyrantel",cat:"Antiparasitaires"},
+// Digestif
+{nd:"Azantac",mol:"Ranitidine",cat:"Digestif"},
+{nd:"Buscopan",mol:"Butylscopolamine",cat:"Digestif"},
+{nd:"Duphalac",mol:"Lactulose",cat:"Digestif"},
+{nd:"Estocelan",mol:"Dipyrone + Butylscopolamine",cat:"Digestif"},
+{nd:"Gastrogard",mol:"Omeprazole",cat:"Digestif"},
+{nd:"Imodium",mol:"Loperamide",cat:"Digestif"},
+{nd:"Keal",mol:"Sucralfate",cat:"Digestif"},
+{nd:"Laocaine",mol:"Lidocaine",cat:"Digestif"},
+{nd:"Neosynephrine",mol:"Phenylephrine",cat:"Digestif"},
+{nd:"Pepticure",mol:"Omeprazole",cat:"Digestif"},
+{nd:"Equinor",mol:"Omeprazole",cat:"Digestif"},
+{nd:"Primperan",mol:"Metoclopramide",cat:"Digestif"},
+{nd:"Sandclear",mol:"Psyllium",cat:"Digestif"},
+{nd:"Spasmizole",mol:"Dipyrone + Butylscopolamine",cat:"Digestif"},
+{nd:"Tiorfan",mol:"Racecadotril",cat:"Digestif"},
+// Respiratoire
+{nd:"Dilaterol",mol:"Clenbuterol",cat:"Respiratoire"},
+{nd:"Istendo",mol:"Acetylcysteine",cat:"Respiratoire"},
+{nd:"Ventipulmin",mol:"Clenbuterol",cat:"Respiratoire"},
+// Cardio-vasculaire
+{nd:"Aspegic",mol:"Aspirine",cat:"Cardio-vasculaire"},
+{nd:"Dimazon",mol:"Furosemide",cat:"Cardio-vasculaire"},
+{nd:"Exacyl",mol:"Acide tranexamique",cat:"Cardio-vasculaire"},
+{nd:"Lasilix",mol:"Furosemide",cat:"Cardio-vasculaire"},
+{nd:"Lovenox",mol:"Enoxaparine",cat:"Cardio-vasculaire"},
+{nd:"Sotalex",mol:"Sotalol",cat:"Cardio-vasculaire"},
+// Musculaire / Neuro
+{nd:"Myophos",mol:"Selenium + Vitamine E",cat:"Musculaire / Neuro"},
+{nd:"Neurontin",mol:"Gabapentine",cat:"Musculaire / Neuro"},
+// Genito-urinaire
+{nd:"Regumate",mol:"Altrenogest",cat:"Genito-urinaire"},
+// Ophtalmologie
+{nd:"Ciloxan",mol:"Ciprofloxacine 0.3%",cat:"Ophtalmologie"},
+{nd:"Indocollyre",mol:"Indometacine 0.1% (AINS)",cat:"Ophtalmologie"},
+{nd:"Lacryvisc",mol:"Carbomere (gel lubrifiant)",cat:"Ophtalmologie"},
+{nd:"Maxidrol",mol:"Dexameth.+Neomycine+Polymyxine B",cat:"Ophtalmologie"},
+{nd:"Ocrygel",mol:"Carbomere (gel lubrifiant)",cat:"Ophtalmologie"},
+{nd:"Ophtalon",mol:"Chloramphenicol 1%",cat:"Ophtalmologie"},
+{nd:"Tobrex",mol:"Tobramycine 0.3%",cat:"Ophtalmologie"}
 ];
 
 // --- Pharmaco page ---
 const pharmaList=document.getElementById('pharmaList');
+const ndSection=document.getElementById('ndSection');
+
+// Render ND lookup section
+(function(){
+  const sec=document.createElement('div');
+  sec.className='nd-section';
+  sec.innerHTML=`<h3>Noms commerciaux → Molecule</h3>`;
+  const grid=document.createElement('div');
+  grid.className='nd-grid';
+  ND_MAP.forEach(e=>{
+    const row=document.createElement('div');
+    row.className='nd-row';
+    row.dataset.nd=e.nd.toLowerCase();
+    row.dataset.mol=e.mol.toLowerCase();
+    row.innerHTML=`<span class="nd-name">${e.nd}</span><span class="nd-arrow">→</span><span class="nd-mol">${e.mol}</span><span class="nd-cat">${e.cat}</span>`;
+    grid.appendChild(row);
+  });
+  sec.appendChild(grid);
+  sec.querySelector('h3').addEventListener('click',()=>sec.classList.toggle('open'));
+  ndSection.appendChild(sec);
+})();
+
+// Render drug categories
 const dcats=[...new Set(DRUGS.map(d=>d.cat))];
 dcats.forEach(cat=>{
   const div=document.createElement('div');
@@ -2069,7 +2221,12 @@ dcats.forEach(cat=>{
     const row=document.createElement('div');
     row.className='drug-row';
     row.dataset.name=d.name.toLowerCase();
-    let info=`<span class="drug-dose">${d.dmin===d.dmax?d.dmin:d.dmin+'-'+d.dmax} ${d.unit}</span> | ${d.route}`;
+    let info='';
+    if(d.dmin>0||d.dmax>0){
+      info+=`<span class="drug-dose">${d.dmin===d.dmax?d.dmin:d.dmin+'-'+d.dmax} ${d.unit}</span> | ${d.route}`;
+    } else {
+      info+=`${d.route}`;
+    }
     if(d.freq) info+=` | ${d.freq}`;
     info+=`<br>${d.pres}`;
     if(d.notes) info+=`<br><em>${d.notes}</em>`;
@@ -2081,6 +2238,7 @@ dcats.forEach(cat=>{
 
 document.getElementById('pharmaSearch').addEventListener('input',function(){
   const q=this.value.trim().toLowerCase();
+  // Filter drug rows
   document.querySelectorAll('.drug-row').forEach(r=>{
     r.hidden=q.length>=2&&!r.dataset.name.includes(q)&&!r.textContent.toLowerCase().includes(q);
   });
@@ -2088,6 +2246,18 @@ document.getElementById('pharmaSearch').addEventListener('input',function(){
     const visible=cat.querySelectorAll('.drug-row:not([hidden])');
     cat.hidden=q.length>=2&&visible.length===0;
   });
+  // Filter ND rows
+  const ndSec=ndSection.querySelector('.nd-section');
+  document.querySelectorAll('.nd-row').forEach(r=>{
+    r.hidden=q.length>=2&&!r.dataset.nd.includes(q)&&!r.dataset.mol.includes(q)&&!r.textContent.toLowerCase().includes(q);
+  });
+  if(q.length>=2){
+    const anyNd=ndSec.querySelectorAll('.nd-row:not([hidden])').length>0;
+    if(anyNd){ ndSec.classList.add('open'); ndSec.hidden=false; }
+    else { ndSec.hidden=true; }
+  } else {
+    ndSec.hidden=false; ndSec.classList.remove('open');
+  }
 });
 
 // --- Calculator ---
@@ -2107,6 +2277,14 @@ function calculate(){
   const w=parseFloat(calcWeight.value);
   if(idx===''||!w){calcResult.innerHTML='';return;}
   const d=DRUGS[idx];
+  if(d.dmin===0&&d.dmax===0){
+    calcResult.innerHTML=`<div class="calc-result">
+      <div class="detail"><strong>Medicament topique</strong> | ${d.route}</div>
+      <div class="detail" style="margin-top:8px">Posologie non basee sur le poids.${d.freq?' Frequence : '+d.freq:''}</div>
+      <div class="calc-drug-info"><strong>Presentation : ${d.pres}</strong><br>${d.notes||''}</div>
+      <div class="warn">Verifier indication et voie avant administration.</div></div>`;
+    return;
+  }
   const doseMin=d.dmin*w;
   const doseMax=d.dmax*w;
   const doseStr=doseMin===doseMax

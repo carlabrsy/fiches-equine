@@ -468,11 +468,11 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
         <div style="overflow-x:auto">
         <table class="cr-drug-table" id="crPremed">
           <tr><th>Molecule</th><th>Conc (mg/mL)</th><th>Dose (mg/kg)</th><th>Total (mg)</th><th>Volume (mL)</th><th>Heure</th></tr>
-          <tr><td><input value="Detomidine (Domosedan)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Romifidine (Sedivet)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Butorphanol (Torbugesic)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Acepromazine (Vetranquil)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Morphine"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Detomidine (Domosedan)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Romifidine (Sedivet)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Butorphanol (Torbugesic)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Acepromazine (Vetranquil)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Morphine"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
         </table>
         </div>
       </div>
@@ -482,11 +482,11 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
         <div style="overflow-x:auto">
         <table class="cr-drug-table" id="crInduc">
           <tr><th>Molecule</th><th>Conc (mg/mL)</th><th>Dose (mg/kg)</th><th>Total (mg)</th><th>Volume (mL)</th><th>Heure</th></tr>
-          <tr><td><input value="Diazepam (Valium)"></td><td><input value="5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Midazolam (Hypnovel)"></td><td><input value="5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Ketamine (Ketamidor)"></td><td><input value="100" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Propofol (PropoVet)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Thiopental"></td><td><input value="25" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Diazepam (Valium)"></td><td><input value="5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Midazolam (Hypnovel)"></td><td><input value="5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Ketamine (Ketamidor)"></td><td><input value="100" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Propofol (PropoVet)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Thiopental"></td><td><input value="25" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
         </table>
         </div>
       </div>
@@ -507,11 +507,11 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
         <div style="overflow-x:auto">
         <table class="cr-drug-table" id="crPerop">
           <tr><th>Molecule</th><th>Conc (mg/mL)</th><th>Dose (mg/kg)</th><th>Total (mg)</th><th>Volume (mL)</th><th>Heure</th></tr>
-          <tr><td><input value="Ketamine bolus"></td><td><input value="100" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Dobutamine CRI"></td><td><input value="12.5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Lidocaine bolus"></td><td><input value="16" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input value="Noradrenaline"></td><td><input value="1" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
-          <tr><td><input placeholder="Autre..."></td><td><input class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Ketamine bolus"></td><td><input value="100" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Dobutamine CRI"></td><td><input value="12.5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Lidocaine bolus"></td><td><input value="16" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Noradrenaline"></td><td><input value="1" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input placeholder="Autre..."></td><td><input class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input class="calc-cell cr-total-mg" oninput="crCalcFromMg(this)"></td><td><input class="calc-cell cr-total-ml" oninput="crCalcFromMl(this)"></td><td><input class="cr-heure" type="time"></td></tr>
         </table>
         </div>
       </div>
@@ -2792,6 +2792,8 @@ function switchCRTab(id,btn){
 }
 
 // --- CR Anesthesie ---
+function fmt(v){return v<1?v.toFixed(2):v.toFixed(1);}
+
 function crCalcAll(){
   const w=parseFloat(document.getElementById('crPoids').value)||0;
   document.querySelectorAll('#pageCR .cr-drug-table').forEach(table=>{
@@ -2805,14 +2807,43 @@ function crCalcAll(){
       const c=parseFloat(conc?.value)||0;
       if(d>0&&w>0){
         const totalMg=d*w;
-        tmg.value=totalMg<1?totalMg.toFixed(2):totalMg.toFixed(1);
-        tml.value=c>0?(totalMg/c<1?(totalMg/c).toFixed(2):(totalMg/c).toFixed(1)):'—';
+        tmg.value=fmt(totalMg);
+        tml.value=c>0?fmt(totalMg/c):'—';
       } else {
         tmg.value='';
         tml.value='';
       }
     });
   });
+  updateTotals();
+}
+
+function crCalcFromMl(el){
+  const row=el.closest('tr');
+  const w=parseFloat(document.getElementById('crPoids').value)||0;
+  const conc=parseFloat(row.querySelector('.cr-conc')?.value)||0;
+  const ml=parseFloat(el.value)||0;
+  const tmg=row.querySelector('.cr-total-mg');
+  const dose=row.querySelector('.cr-dose');
+  if(ml>0&&conc>0){
+    const totalMg=ml*conc;
+    tmg.value=fmt(totalMg);
+    if(w>0) dose.value=fmt(totalMg/w);
+  }
+  updateTotals();
+}
+
+function crCalcFromMg(el){
+  const row=el.closest('tr');
+  const w=parseFloat(document.getElementById('crPoids').value)||0;
+  const conc=parseFloat(row.querySelector('.cr-conc')?.value)||0;
+  const mg=parseFloat(el.value)||0;
+  const tml=row.querySelector('.cr-total-ml');
+  const dose=row.querySelector('.cr-dose');
+  if(mg>0){
+    if(conc>0) tml.value=fmt(mg/conc);
+    if(w>0) dose.value=fmt(mg/w);
+  }
   updateTotals();
 }
 

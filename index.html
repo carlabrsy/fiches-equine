@@ -2477,9 +2477,11 @@ const DRUGS=[
 // ANTIPARASITAIRES
 {cat:"Antiparasitaires",name:"Fenbendazole",dmin:7.5,dmax:10,unit:"mg/kg",route:"PO",freq:"",conc:0,pres:"Panacur",notes:"Larvicide en cure 5j (7.5 mg/kg/j)."},
 {cat:"Antiparasitaires",name:"Ivermectine",dmin:0.2,dmax:0.2,unit:"mg/kg",route:"PO",freq:"",conc:0,pres:"Pate buccale 18.7 mg/g",notes:"Nematodes + larves migrans."},
+{cat:"Antiparasitaires",name:"Ivermectine + Praziquantel",dmin:0,dmax:0,unit:"mg/kg",route:"PO",freq:"1-2x/an (automne)",conc:0,pres:"Eqvalan Duo / Equimax — pate buccale",notes:"Nematodes + cestodes. Ivermectine 0.2 mg/kg + praziquantel 1.5 mg/kg."},
 {cat:"Antiparasitaires",name:"Moxidectine",dmin:0.4,dmax:0.4,unit:"mg/kg",route:"PO",freq:"",conc:0,pres:"Pate buccale (Equest)",notes:"+ larves encysted cyathostomes. Toxique poulain <4 mois."},
+{cat:"Antiparasitaires",name:"Moxidectine + Praziquantel",dmin:0,dmax:0,unit:"mg/kg",route:"PO",freq:"1-2x/an (automne-hiver)",conc:0,pres:"Equest Pramox — pate buccale",notes:"Moxi 0.4 mg/kg + prazi 2.5 mg/kg. Nematodes + encysted + cestodes. Toxique poulain <4 mois."},
 {cat:"Antiparasitaires",name:"Praziquantel",dmin:1.0,dmax:1.0,unit:"mg/kg",route:"PO",freq:"",conc:0,pres:"Avec ivermectine (Equimax)",notes:"Cestodes."},
-{cat:"Antiparasitaires",name:"Pyrantel",dmin:6.6,dmax:13.2,unit:"mg/kg",route:"PO",freq:"",conc:0,pres:"Pate",notes:"Double dose (13.2) = tenias."},
+{cat:"Antiparasitaires",name:"Pyrantel",dmin:6.6,dmax:13.2,unit:"mg/kg",route:"PO",freq:"",conc:0,pres:"Strongid — pate buccale",notes:"Double dose (13.2) = tenias."},
 // DIGESTIF
 {cat:"Digestif",name:"Dipyrone + Butylscopolamine",dmin:0.1,dmax:0.3,unit:"mg/kg",route:"IV",freq:"q12-24h",conc:4,pres:"Estocelan / Spasmizole",notes:"Antispasmodique ++. Dose = composante scopolamine (4-5 ml/100kg)."},
 {cat:"Digestif",name:"Lactulose",dmin:0.3,dmax:0.3,unit:"mg/kg",route:"PO",freq:"q12h",conc:0,pres:"Duphalac (0.2 ml/kg, 100 ml/500kg)",notes:"Hyperammoniemie (digestive, hepatique)."},
@@ -2596,8 +2598,10 @@ const ND_MAP=[
 {nd:"Vetrigen",mol:"Gentamicine",cat:"Antibiotiques"},
 // Antiparasitaires
 {nd:"Equest",mol:"Moxidectine",cat:"Antiparasitaires"},
+{nd:"Equest Pramox",mol:"Moxidectine + Praziquantel",cat:"Antiparasitaires"},
 {nd:"Equimax",mol:"Ivermectine + Praziquantel",cat:"Antiparasitaires"},
 {nd:"Eqvalan",mol:"Ivermectine",cat:"Antiparasitaires"},
+{nd:"Eqvalan Duo",mol:"Ivermectine + Praziquantel",cat:"Antiparasitaires"},
 {nd:"Furexel",mol:"Ivermectine",cat:"Antiparasitaires"},
 {nd:"Panacur",mol:"Fenbendazole",cat:"Antiparasitaires"},
 {nd:"Strongid",mol:"Pyrantel",cat:"Antiparasitaires"},

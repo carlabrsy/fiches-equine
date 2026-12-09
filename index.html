@@ -2641,7 +2641,7 @@ dcats.forEach(cat=>{
   const div=document.createElement('div');
   div.className='drug-cat';
   div.innerHTML=`<h3>${cat}</h3>`;
-  DRUGS.filter(d=>d.cat===cat).forEach(d=>{
+  DRUGS.filter(d=>d.cat===cat).sort((a,b)=>a.name.localeCompare(b.name,'fr')).forEach(d=>{
     const row=document.createElement('div');
     row.className='drug-row';
     row.dataset.name=d.name.toLowerCase();

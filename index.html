@@ -2700,8 +2700,8 @@ dcats.forEach(cat=>{
 
 document.getElementById('pharmaSearch').addEventListener('input',function(){
   const q=this.value.trim().toLowerCase();
-  // Filter + sort drug rows by relevance
-  document.querySelectorAll('.drug-cat').forEach(cat=>{
+  const cats=[...document.querySelectorAll('.drug-cat')];
+  cats.forEach(cat=>{
     const rows=[...cat.querySelectorAll('.drug-row')];
     rows.forEach(r=>{
       r.hidden=q.length>=2&&!r.dataset.name.includes(q)&&!r.textContent.toLowerCase().includes(q);
@@ -2721,6 +2721,19 @@ document.getElementById('pharmaSearch').addEventListener('input',function(){
     const visible=cat.querySelectorAll('.drug-row:not([hidden])');
     cat.hidden=q.length>=2&&visible.length===0;
   });
+  if(q.length>=2){
+    const bestScore=cat=>{
+      let best=3;
+      cat.querySelectorAll('.drug-row:not([hidden])').forEach(r=>{
+        const n=r.dataset.name;
+        if(n.startsWith(q)) best=Math.min(best,0);
+        else if(n.includes(q)) best=Math.min(best,1);
+        else best=Math.min(best,2);
+      });
+      return best;
+    };
+    cats.filter(c=>!c.hidden).sort((a,b)=>bestScore(a)-bestScore(b)).forEach(c=>pharmaList.appendChild(c));
+  }
   // Filter + sort ND rows
   const ndSec=ndSection.querySelector('.nd-section');
   const ndGrid=ndSec.querySelector('.nd-grid');

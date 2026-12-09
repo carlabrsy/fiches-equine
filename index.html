@@ -96,7 +96,7 @@ h1,h2,h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
   color: var(--text-muted);
   margin-bottom: 24px;
 }
-.login-box input[type="password"] {
+.login-box input[type="number"] {
   width: 100%;
   padding: 12px 16px;
   border: 1px solid var(--border);
@@ -382,8 +382,8 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
 <div id="loginScreen">
   <div class="login-box">
     <h1>Fiches Equine</h1>
-    <p class="sub">Entrez le mot de passe pour acceder aux fiches</p>
-    <input type="password" id="pwdInput" placeholder="Mot de passe" autocomplete="off">
+    <p class="sub">Entrez le code pour acceder aux fiches</p>
+    <input type="number" id="pwdInput" placeholder="Code" autocomplete="off">
     <button id="pwdBtn">Entrer</button>
     <div class="login-error" id="pwdError"></div>
   </div>
@@ -682,7 +682,7 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
 </div>
 
 <script>
-const HASH='0866e19218c96f85769da3f66343a8068b5bd57628720c81dae1fb9920077cc3';
+const HASH='158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
 
 async function sha256(str){
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));

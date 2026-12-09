@@ -334,6 +334,16 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
 .cr-totals { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 0.82rem; }
 .cr-totals strong { color: var(--accent); }
 .cr-print-btn { padding: 6px 12px; border: none; border-radius: 6px; background: var(--accent); color: white; font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.cr-tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin: 0 16px; }
+.cr-tab { flex: 1; padding: 8px 4px; border: none; background: none; color: var(--text-muted); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+.cr-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.cr-tab-content { display: none; }
+.cr-tab-content.active { display: block; }
+.cr-textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text); font: inherit; font-size: 0.82rem; min-height: 50px; resize: vertical; }
+.cr-sub { font-size: 0.78rem; color: var(--text-muted); margin: 2px 0 6px; }
+.cr-flexion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cr-flexion-grid label { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; }
+.cr-flexion-grid select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text); font: inherit; font-size: 0.82rem; }
 
 /* Calc page */
 .calc-header {
@@ -420,9 +430,15 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
 
   <div class="page" id="pageCR">
     <div class="cr-header">
-      <h1>CR Anesthesie</h1>
-      <button class="cr-print-btn" onclick="copyCR()">Copier CR</button>
+      <h1>Comptes-rendus</h1>
+      <button class="cr-print-btn" id="crCopyBtn" onclick="copyCR()">Copier CR</button>
     </div>
+    <div class="cr-tabs">
+      <button class="cr-tab active" onclick="switchCRTab('crAnest',this)">Anesthesie</button>
+      <button class="cr-tab" onclick="switchCRTab('crLocoElodie',this)">Loco (Elodie)</button>
+    </div>
+
+    <div class="cr-tab-content active" id="crAnest">
     <div class="cr-body">
 
       <div class="cr-section">
@@ -529,6 +545,118 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
       </div>
 
     </div>
+    </div><!-- /crAnest -->
+
+    <div class="cr-tab-content" id="crLocoElodie">
+    <div class="cr-body">
+
+      <div class="cr-section">
+        <h3>Informations</h3>
+        <div class="cr-grid">
+          <label>Date<input id="locoDate" type="date"></label>
+          <label>Nom du cheval<input id="locoNom" placeholder=""></label>
+          <label>Proprietaire<input id="locoProprio" placeholder=""></label>
+          <label>Consultant<input id="locoConsult" value="Elodie"></label>
+          <label class="full">Interne<input id="locoInterne" placeholder=""></label>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Motif de consultation</h3>
+        <textarea class="cr-textarea" id="locoMotif" placeholder="ex: Boiterie anterieure droite depuis 3 semaines..."></textarea>
+      </div>
+
+      <div class="cr-section">
+        <h3>Commemoratifs</h3>
+        <textarea class="cr-textarea" id="locoCommemo" placeholder="Race, age, sexe, discipline, ferrure, antecedents..."></textarea>
+      </div>
+
+      <div class="cr-section">
+        <h3>Anamnese</h3>
+        <textarea class="cr-textarea" id="locoAnamn" placeholder="Historique du probleme, traitements anterieurs, evolution..."></textarea>
+      </div>
+
+      <div class="cr-section">
+        <h3>Examen physique</h3>
+        <p class="cr-sub">Elements dominants</p>
+        <textarea class="cr-textarea" id="locoPhysDom" placeholder="Anomalies significatives (deformation, chaleur, douleur, effusion articulaire...)"></textarea>
+        <p class="cr-sub">Elements annexes</p>
+        <textarea class="cr-textarea" id="locoPhysAnn" placeholder="Etat general, NEC, aplombs, ferrure, pieds..."></textarea>
+        <div class="cr-grid" style="margin-top:8px">
+          <label>Test de la planche<input id="locoPlanche" placeholder="ex: negatif / positif ADG"></label>
+          <label>Test de la pince<input id="locoPince" placeholder="ex: negatif / positif pied ADG"></label>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Examen dynamique</h3>
+        <p class="cr-sub">Locomotion</p>
+        <div class="cr-grid">
+          <label class="full">Sur le huit<input id="locoHuit" placeholder="ex: RAS / irregularite ADG"></label>
+          <label class="full">Ligne droite au pas<input id="locoPas" placeholder=""></label>
+          <label class="full">Ligne droite au trot<input id="locoTrot" placeholder="ex: boiterie ADG grade 2/5"></label>
+          <label class="full">Cercle sur sol dur<input id="locoCercleDur" placeholder="ex: aggravation MAG en dedans"></label>
+          <label class="full">Cercle sur sol mou<input id="locoCercleMou" placeholder=""></label>
+        </div>
+        <p class="cr-sub" style="margin-top:10px">Tests de flexion</p>
+        <div class="cr-flexion-grid">
+          <label>Flexion digitale AD<select id="locoFlexDAD"><option value="">--</option><option>Negatif</option><option>Positif 1/5</option><option>Positif 2/5</option><option>Positif 3/5</option><option>Positif 4/5</option><option>Positif 5/5</option></select></label>
+          <label>Flexion digitale AG<select id="locoFlexDAG"><option value="">--</option><option>Negatif</option><option>Positif 1/5</option><option>Positif 2/5</option><option>Positif 3/5</option><option>Positif 4/5</option><option>Positif 5/5</option></select></label>
+          <label>Flexion globale PD<select id="locoFlexGPD"><option value="">--</option><option>Negatif</option><option>Positif 1/5</option><option>Positif 2/5</option><option>Positif 3/5</option><option>Positif 4/5</option><option>Positif 5/5</option></select></label>
+          <label>Flexion globale PG<select id="locoFlexGPG"><option value="">--</option><option>Negatif</option><option>Positif 1/5</option><option>Positif 2/5</option><option>Positif 3/5</option><option>Positif 4/5</option><option>Positif 5/5</option></select></label>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Examen radiographique</h3>
+        <p class="cr-sub">Region axiale</p>
+        <div class="cr-grid">
+          <label class="full">Nuque (profil)<input id="locoRxNuque" placeholder=""></label>
+          <label class="full">Cervicales hautes (profil)<input id="locoRxCervH" placeholder=""></label>
+          <label class="full">Cervicales moyennes (profil)<input id="locoRxCervM" placeholder=""></label>
+          <label class="full">Cervicales basses (profil)<input id="locoRxCervB" placeholder=""></label>
+          <label class="full">Region thoracique craniale/moyenne<input id="locoRxThorax" placeholder=""></label>
+          <label class="full">Region thoraco-lombaire<input id="locoRxTL" placeholder=""></label>
+          <label class="full">Region lombaire<input id="locoRxLomb" placeholder=""></label>
+        </div>
+        <p class="cr-sub">Membres</p>
+        <div class="cr-grid">
+          <label class="full">MAG — region (incidences)<input id="locoRxMAG" placeholder=""></label>
+          <label class="full">MAD — region (incidences)<input id="locoRxMAD" placeholder=""></label>
+          <label class="full">MPG — region (incidences)<input id="locoRxMPG" placeholder=""></label>
+          <label class="full">MPD — region (incidences)<input id="locoRxMPD" placeholder=""></label>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Examen echographique</h3>
+        <textarea class="cr-textarea" id="locoEcho" placeholder="Structures examinees, resultats..."></textarea>
+      </div>
+
+      <div class="cr-section">
+        <h3>Conclusion</h3>
+        <textarea class="cr-textarea" id="locoConclusion" placeholder="Diagnostic ou hypotheses diagnostiques..."></textarea>
+      </div>
+
+      <div class="cr-section">
+        <h3>Traitement realise ce jour</h3>
+        <textarea class="cr-textarea" id="locoTTT" placeholder="Sedation, infiltrations, etc."></textarea>
+      </div>
+
+      <div class="cr-section">
+        <h3>Recommandations</h3>
+        <textarea class="cr-textarea" id="locoReco" placeholder="Repos, ferrure, controle, examens complementaires..."></textarea>
+      </div>
+
+      <div class="cr-section">
+        <div class="cr-btn-row">
+          <button class="cr-btn" onclick="resetLocoElodie()">Nouveau CR</button>
+        </div>
+      </div>
+
+    </div>
+    </div><!-- /crLocoElodie -->
+
   </div>
 
   <div class="bottom-nav">
@@ -2556,9 +2684,21 @@ function calculate(){
 calcDrug.addEventListener('change',calculate);
 calcWeight.addEventListener('input',calculate);
 
-// --- CR Anesthesie ---
+// --- CR pages ---
 document.getElementById('crDate').valueAsDate=new Date();
+document.getElementById('locoDate').valueAsDate=new Date();
 
+function switchCRTab(id,btn){
+  document.querySelectorAll('.cr-tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.cr-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const copyBtn=document.getElementById('crCopyBtn');
+  if(id==='crAnest') copyBtn.onclick=copyCR;
+  else if(id==='crLocoElodie') copyBtn.onclick=copyLocoElodie;
+}
+
+// --- CR Anesthesie ---
 function crCalcAll(){
   const w=parseFloat(document.getElementById('crPoids').value)||0;
   document.querySelectorAll('#pageCR .cr-drug-table').forEach(table=>{
@@ -2687,6 +2827,74 @@ function resetCR(){
   while(mon.rows.length>1) mon.deleteRow(1);
   addMonitorRow(5);
   updateTotals();
+}
+
+// --- CR Loco (Elodie) ---
+function copyLocoElodie(){
+  const v=id=>(document.getElementById(id)?.value||'').trim();
+  const sel=id=>{const e=document.getElementById(id);return e?e.options[e.selectedIndex]?.text||'':''};
+  let txt=`COMPTE-RENDU D'EXAMEN LOCOMOTEUR\n\n`;
+  txt+=`Date : ${v('locoDate')}\n`;
+  txt+=`Nom du cheval : ${v('locoNom')}\n`;
+  txt+=`Nom du proprietaire : ${v('locoProprio')}\n`;
+  txt+=`Consultant : ${v('locoConsult')}\n`;
+  txt+=`Interne : ${v('locoInterne')}\n\n`;
+
+  txt+=`MOTIF DE CONSULTATION :\n${v('locoMotif')}\n\n`;
+  txt+=`COMMEMORATIFS :\n${v('locoCommemo')}\n\n`;
+  txt+=`ANAMNESE :\n${v('locoAnamn')}\n\n`;
+
+  txt+=`EXAMEN PHYSIQUE\n`;
+  txt+=`Elements dominants : ${v('locoPhysDom')}\n`;
+  txt+=`Elements annexes : ${v('locoPhysAnn')}\n`;
+  txt+=`Test de la planche : ${v('locoPlanche')}\n`;
+  txt+=`Test de la pince : ${v('locoPince')}\n\n`;
+
+  txt+=`EXAMEN DYNAMIQUE\n`;
+  txt+=`Locomotion :\n`;
+  txt+=`  Sur le huit : ${v('locoHuit')}\n`;
+  txt+=`  Ligne droite au pas : ${v('locoPas')}\n`;
+  txt+=`  Ligne droite au trot : ${v('locoTrot')}\n`;
+  txt+=`  Cercle sur sol dur : ${v('locoCercleDur')}\n`;
+  txt+=`  Cercle sur sol mou : ${v('locoCercleMou')}\n\n`;
+  txt+=`Tests de flexion :\n`;
+  txt+=`  Flexion digitale AD : ${sel('locoFlexDAD')}\n`;
+  txt+=`  Flexion digitale AG : ${sel('locoFlexDAG')}\n`;
+  txt+=`  Flexion globale PD : ${sel('locoFlexGPD')}\n`;
+  txt+=`  Flexion globale PG : ${sel('locoFlexGPG')}\n\n`;
+
+  txt+=`EXAMEN RADIOGRAPHIQUE\n`;
+  txt+=`Region axiale :\n`;
+  if(v('locoRxNuque')) txt+=`  Nuque (profil) : ${v('locoRxNuque')}\n`;
+  if(v('locoRxCervH')) txt+=`  Cervicales hautes (profil) : ${v('locoRxCervH')}\n`;
+  if(v('locoRxCervM')) txt+=`  Cervicales moyennes (profil) : ${v('locoRxCervM')}\n`;
+  if(v('locoRxCervB')) txt+=`  Cervicales basses (profil) : ${v('locoRxCervB')}\n`;
+  if(v('locoRxThorax')) txt+=`  Region thoracique craniale/moyenne : ${v('locoRxThorax')}\n`;
+  if(v('locoRxTL')) txt+=`  Region thoraco-lombaire : ${v('locoRxTL')}\n`;
+  if(v('locoRxLomb')) txt+=`  Region lombaire : ${v('locoRxLomb')}\n`;
+  txt+=`Membres :\n`;
+  if(v('locoRxMAG')) txt+=`  MAG : ${v('locoRxMAG')}\n`;
+  if(v('locoRxMAD')) txt+=`  MAD : ${v('locoRxMAD')}\n`;
+  if(v('locoRxMPG')) txt+=`  MPG : ${v('locoRxMPG')}\n`;
+  if(v('locoRxMPD')) txt+=`  MPD : ${v('locoRxMPD')}\n`;
+  txt+='\n';
+
+  if(v('locoEcho')) txt+=`EXAMEN ECHOGRAPHIQUE :\n${v('locoEcho')}\n\n`;
+  txt+=`CONCLUSION :\n${v('locoConclusion')}\n\n`;
+  if(v('locoTTT')) txt+=`TRAITEMENT REALISE CE JOUR :\n${v('locoTTT')}\n\n`;
+  if(v('locoReco')) txt+=`RECOMMANDATIONS :\n${v('locoReco')}\n`;
+
+  navigator.clipboard.writeText(txt).then(()=>alert('CR Loco copie dans le presse-papier !'));
+}
+
+function resetLocoElodie(){
+  if(!confirm('Effacer tout le CR Loco ?')) return;
+  document.querySelectorAll('#crLocoElodie input, #crLocoElodie textarea').forEach(i=>{
+    if(i.id==='locoConsult'){i.value='Elodie';return;}
+    if(i.type==='date'){i.valueAsDate=new Date();return;}
+    i.value='';
+  });
+  document.querySelectorAll('#crLocoElodie select').forEach(s=>s.selectedIndex=0);
 }
 </script>
 </body>

@@ -344,6 +344,11 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
 .cr-flexion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .cr-flexion-grid label { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; }
 .cr-flexion-grid select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text); font: inherit; font-size: 0.82rem; }
+.cr-rx-checks { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 4px; }
+.cr-rx-item { font-size: 0.8rem; font-weight: 400; color: var(--text); display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.cr-rx-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.cr-rx-membre { margin-top: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); }
+.cr-rx-membre strong { font-size: 0.82rem; color: var(--accent); }
 
 /* Calc page */
 .calc-header {
@@ -612,21 +617,81 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
       <div class="cr-section">
         <h3>Examen radiographique</h3>
         <p class="cr-sub">Region axiale</p>
-        <div class="cr-grid">
-          <label class="full">Nuque (profil)<input id="locoRxNuque" placeholder=""></label>
-          <label class="full">Cervicales hautes (profil)<input id="locoRxCervH" placeholder=""></label>
-          <label class="full">Cervicales moyennes (profil)<input id="locoRxCervM" placeholder=""></label>
-          <label class="full">Cervicales basses (profil)<input id="locoRxCervB" placeholder=""></label>
-          <label class="full">Region thoracique craniale/moyenne<input id="locoRxThorax" placeholder=""></label>
-          <label class="full">Region thoraco-lombaire<input id="locoRxTL" placeholder=""></label>
-          <label class="full">Region lombaire<input id="locoRxLomb" placeholder=""></label>
+        <div class="cr-rx-checks">
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Nuque (profil)"> Nuque (profil)</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales hautes (profil)"> Cervicales hautes (profil)</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales moyennes (profil)"> Cervicales moyennes (profil)</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales basses (profil)"> Cervicales basses (profil)</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Thoracique craniale/moyenne"> Thoracique craniale/moyenne</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Thoraco-lombaire"> Thoraco-lombaire</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Lombaire"> Lombaire</label>
         </div>
-        <p class="cr-sub">Membres</p>
-        <div class="cr-grid">
-          <label class="full">MAG — region (incidences)<input id="locoRxMAG" placeholder=""></label>
-          <label class="full">MAD — region (incidences)<input id="locoRxMAD" placeholder=""></label>
-          <label class="full">MPG — region (incidences)<input id="locoRxMPG" placeholder=""></label>
-          <label class="full">MPD — region (incidences)<input id="locoRxMPD" placeholder=""></label>
+        <input id="locoRxAxialComm" placeholder="Commentaire axial..." style="width:100%;margin-top:6px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
+
+        <p class="cr-sub">Membres — region et incidences</p>
+        <div class="cr-rx-membre" id="rxMAD">
+          <strong>MAD</strong>
+          <div class="cr-rx-checks">
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied face"> Pied face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied profil"> Pied profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied oblique"> Pied oblique</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Boulet face"> Boulet face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Boulet profil"> Boulet profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Canon face"> Canon face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Canon profil"> Canon profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe face"> Carpe face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe profil"> Carpe profil</label>
+          </div>
+          <input id="locoRxMADcomm" placeholder="Commentaire MAD..." style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
+        </div>
+        <div class="cr-rx-membre" id="rxMAG">
+          <strong>MAG</strong>
+          <div class="cr-rx-checks">
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied face"> Pied face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied profil"> Pied profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied oblique"> Pied oblique</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Boulet face"> Boulet face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Boulet profil"> Boulet profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Canon face"> Canon face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Canon profil"> Canon profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe face"> Carpe face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe profil"> Carpe profil</label>
+          </div>
+          <input id="locoRxMAGcomm" placeholder="Commentaire MAG..." style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
+        </div>
+        <div class="cr-rx-membre" id="rxMPD">
+          <strong>MPD</strong>
+          <div class="cr-rx-checks">
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied face"> Pied face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied profil"> Pied profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied oblique"> Pied oblique</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Boulet face"> Boulet face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Boulet profil"> Boulet profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Canon face"> Canon face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Canon profil"> Canon profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Jarret face"> Jarret face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Jarret profil"> Jarret profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Grasset face"> Grasset face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Grasset profil"> Grasset profil</label>
+          </div>
+          <input id="locoRxMPDcomm" placeholder="Commentaire MPD..." style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
+        </div>
+        <div class="cr-rx-membre" id="rxMPG">
+          <strong>MPG</strong>
+          <div class="cr-rx-checks">
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied face"> Pied face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied profil"> Pied profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied oblique"> Pied oblique</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Boulet face"> Boulet face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Boulet profil"> Boulet profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Canon face"> Canon face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Canon profil"> Canon profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Jarret face"> Jarret face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Jarret profil"> Jarret profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Grasset face"> Grasset face</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Grasset profil"> Grasset profil</label>
+          </div>
+          <input id="locoRxMPGcomm" placeholder="Commentaire MPG..." style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
         </div>
       </div>
 
@@ -2892,19 +2957,19 @@ function copyLocoElodie(){
   txt+=`  Flexion globale PG : ${sel('locoFlexGPG')}\n\n`;
 
   txt+=`EXAMEN RADIOGRAPHIQUE\n`;
-  txt+=`Region axiale :\n`;
-  if(v('locoRxNuque')) txt+=`  Nuque (profil) : ${v('locoRxNuque')}\n`;
-  if(v('locoRxCervH')) txt+=`  Cervicales hautes (profil) : ${v('locoRxCervH')}\n`;
-  if(v('locoRxCervM')) txt+=`  Cervicales moyennes (profil) : ${v('locoRxCervM')}\n`;
-  if(v('locoRxCervB')) txt+=`  Cervicales basses (profil) : ${v('locoRxCervB')}\n`;
-  if(v('locoRxThorax')) txt+=`  Region thoracique craniale/moyenne : ${v('locoRxThorax')}\n`;
-  if(v('locoRxTL')) txt+=`  Region thoraco-lombaire : ${v('locoRxTL')}\n`;
-  if(v('locoRxLomb')) txt+=`  Region lombaire : ${v('locoRxLomb')}\n`;
-  txt+=`Membres :\n`;
-  if(v('locoRxMAG')) txt+=`  MAG : ${v('locoRxMAG')}\n`;
-  if(v('locoRxMAD')) txt+=`  MAD : ${v('locoRxMAD')}\n`;
-  if(v('locoRxMPG')) txt+=`  MPG : ${v('locoRxMPG')}\n`;
-  if(v('locoRxMPD')) txt+=`  MPD : ${v('locoRxMPD')}\n`;
+  const rxChecked=(group)=>[...document.querySelectorAll(`input[data-rx="${group}"]:checked`)].map(c=>c.value);
+  const axial=rxChecked('axial');
+  if(axial.length){
+    txt+=`Region axiale : ${axial.join(', ')}\n`;
+    if(v('locoRxAxialComm')) txt+=`  ${v('locoRxAxialComm')}\n`;
+  }
+  ['MAD','MAG','MPD','MPG'].forEach(m=>{
+    const inc=rxChecked(m);
+    const comm=v('locoRx'+m+'comm');
+    if(inc.length||comm){
+      txt+=`${m} : ${inc.length?inc.join(', '):''}${comm?' — '+comm:''}\n`;
+    }
+  });
   txt+='\n';
 
   if(v('locoEcho')) txt+=`EXAMEN ECHOGRAPHIQUE :\n${v('locoEcho')}\n\n`;
@@ -2919,6 +2984,7 @@ function resetLocoElodie(){
   if(!confirm('Effacer tout le CR Loco ?')) return;
   document.querySelectorAll('#crLocoElodie input, #crLocoElodie textarea').forEach(i=>{
     if(i.id==='locoConsult') return;
+    if(i.type==='checkbox'){i.checked=false;return;}
     if(i.type==='date'){i.valueAsDate=new Date();return;}
     i.value='';
   });

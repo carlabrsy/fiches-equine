@@ -619,13 +619,15 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
         <h3>Examen radiographique</h3>
         <p class="cr-sub">Region axiale</p>
         <div class="cr-rx-checks">
-          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Nuque (profil)"> Nuque (profil)</label>
-          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales hautes (profil)"> Cervicales hautes (profil)</label>
-          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales moyennes (profil)"> Cervicales moyennes (profil)</label>
-          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales basses (profil)"> Cervicales basses (profil)</label>
-          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Thoracique craniale/moyenne"> Thoracique craniale/moyenne</label>
-          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Thoraco-lombaire"> Thoraco-lombaire</label>
-          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Lombaire"> Lombaire</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Nuque LM"> Nuque LM</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales hautes LM"> Cervicales hautes LM</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales moyennes LM"> Cervicales moyennes LM</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Cervicales basses LM"> Cervicales basses LM</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Thoracique LM"> Thoracique LM</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Thoraco-lombaire LM"> Thoraco-lombaire LM</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Lombaire LM"> Lombaire LM</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Lombo-sacree LM"> Lombo-sacree LM</label>
+          <label class="cr-rx-item"><input type="checkbox" data-rx="axial" value="Bassin VD"> Bassin VD</label>
         </div>
         <input id="locoRxAxialComm" placeholder="Commentaire axial..." style="width:100%;margin-top:6px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
 
@@ -633,64 +635,92 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
         <div class="cr-rx-membre" id="rxMAD">
           <strong>MAD</strong>
           <div class="cr-rx-checks">
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied face"> Pied face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied profil"> Pied profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied oblique"> Pied oblique</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Boulet face"> Boulet face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Boulet profil"> Boulet profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Canon face"> Canon face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Canon profil"> Canon profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe face"> Carpe face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe profil"> Carpe profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied LM"> Pied LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied DP"> Pied DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied DLPMO"> Pied DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied DMPLO"> Pied DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Pied DPr-PaDiO (naviculaire)"> Naviculaire DPr-PaDiO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Boulet LM"> Boulet LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Boulet DP"> Boulet DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Boulet DLPMO"> Boulet DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Boulet DMPLO"> Boulet DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Canon LM"> Canon LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Canon DP"> Canon DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe LM"> Carpe LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe DP"> Carpe DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe DLPMO"> Carpe DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe DMPLO"> Carpe DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Carpe skyline"> Carpe skyline</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAD" value="Epaule LM"> Epaule LM</label>
           </div>
           <input id="locoRxMADcomm" placeholder="Commentaire MAD..." style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
         </div>
         <div class="cr-rx-membre" id="rxMAG">
           <strong>MAG</strong>
           <div class="cr-rx-checks">
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied face"> Pied face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied profil"> Pied profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied oblique"> Pied oblique</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Boulet face"> Boulet face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Boulet profil"> Boulet profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Canon face"> Canon face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Canon profil"> Canon profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe face"> Carpe face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe profil"> Carpe profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied LM"> Pied LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied DP"> Pied DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied DLPMO"> Pied DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied DMPLO"> Pied DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Pied DPr-PaDiO (naviculaire)"> Naviculaire DPr-PaDiO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Boulet LM"> Boulet LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Boulet DP"> Boulet DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Boulet DLPMO"> Boulet DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Boulet DMPLO"> Boulet DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Canon LM"> Canon LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Canon DP"> Canon DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe LM"> Carpe LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe DP"> Carpe DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe DLPMO"> Carpe DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe DMPLO"> Carpe DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Carpe skyline"> Carpe skyline</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MAG" value="Epaule LM"> Epaule LM</label>
           </div>
           <input id="locoRxMAGcomm" placeholder="Commentaire MAG..." style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
         </div>
         <div class="cr-rx-membre" id="rxMPD">
           <strong>MPD</strong>
           <div class="cr-rx-checks">
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied face"> Pied face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied profil"> Pied profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied oblique"> Pied oblique</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Boulet face"> Boulet face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Boulet profil"> Boulet profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Canon face"> Canon face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Canon profil"> Canon profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Jarret face"> Jarret face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Jarret profil"> Jarret profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Grasset face"> Grasset face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Grasset profil"> Grasset profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied LM"> Pied LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied DP"> Pied DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied DLPMO"> Pied DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied DMPLO"> Pied DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Pied DPr-PlDiO (naviculaire)"> Naviculaire DPr-PlDiO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Boulet LM"> Boulet LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Boulet DP"> Boulet DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Boulet DLPMO"> Boulet DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Boulet DMPLO"> Boulet DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Canon LM"> Canon LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Canon DP"> Canon DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Jarret LM"> Jarret LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Jarret DP"> Jarret DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Jarret DLPMO"> Jarret DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Jarret DMPLO"> Jarret DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Grasset LM"> Grasset LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPD" value="Grasset CdCr"> Grasset CdCr</label>
           </div>
           <input id="locoRxMPDcomm" placeholder="Commentaire MPD..." style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
         </div>
         <div class="cr-rx-membre" id="rxMPG">
           <strong>MPG</strong>
           <div class="cr-rx-checks">
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied face"> Pied face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied profil"> Pied profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied oblique"> Pied oblique</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Boulet face"> Boulet face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Boulet profil"> Boulet profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Canon face"> Canon face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Canon profil"> Canon profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Jarret face"> Jarret face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Jarret profil"> Jarret profil</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Grasset face"> Grasset face</label>
-            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Grasset profil"> Grasset profil</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied LM"> Pied LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied DP"> Pied DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied DLPMO"> Pied DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied DMPLO"> Pied DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Pied DPr-PlDiO (naviculaire)"> Naviculaire DPr-PlDiO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Boulet LM"> Boulet LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Boulet DP"> Boulet DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Boulet DLPMO"> Boulet DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Boulet DMPLO"> Boulet DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Canon LM"> Canon LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Canon DP"> Canon DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Jarret LM"> Jarret LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Jarret DP"> Jarret DP</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Jarret DLPMO"> Jarret DLPMO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Jarret DMPLO"> Jarret DMPLO</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Grasset LM"> Grasset LM</label>
+            <label class="cr-rx-item"><input type="checkbox" data-rx="MPG" value="Grasset CdCr"> Grasset CdCr</label>
           </div>
           <input id="locoRxMPGcomm" placeholder="Commentaire MPG..." style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:0.85rem">
         </div>

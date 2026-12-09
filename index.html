@@ -276,7 +276,8 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
   border-bottom: 1px solid var(--border);
 }
 .pharma-header h1 { font-size: 1.3rem; margin: 0 0 8px; letter-spacing: -0.02em; }
-.drug-cat { margin: 12px 16px 6px; }
+#pharmaList { display: flex; flex-direction: column; }
+.drug-cat { margin: 12px 16px 6px; display: flex; flex-direction: column; }
 .drug-cat h3 { font-size: 0.95rem; margin: 0 0 8px; color: var(--accent); }
 .drug-row {
   background: var(--bg-card); border: 1px solid var(--border);
@@ -2698,41 +2699,31 @@ dcats.forEach(cat=>{
   pharmaList.appendChild(div);
 });
 
-const searchResults=document.createElement('div');
-searchResults.id='searchResults';
-searchResults.style.display='none';
-pharmaList.parentNode.insertBefore(searchResults,pharmaList);
-
 document.getElementById('pharmaSearch').addEventListener('input',function(){
   const q=this.value.trim().toLowerCase();
   if(q.length<2){
-    searchResults.style.display='none';
-    searchResults.innerHTML='';
-    pharmaList.style.display='';
-    document.querySelectorAll('.drug-cat').forEach(c=>c.hidden=false);
-    document.querySelectorAll('.drug-row').forEach(r=>r.hidden=false);
-    } else {
-    pharmaList.style.display='none';
-    const all=[...document.querySelectorAll('.drug-row')];
-    const matches=[];
-    all.forEach(r=>{
+    document.querySelectorAll('.drug-cat').forEach(c=>{c.hidden=false;c.style.order='';});
+    document.querySelectorAll('.drug-row').forEach(r=>{r.hidden=false;r.style.order='';});
+  } else {
+    const allRows=[...pharmaList.querySelectorAll('.drug-row')];
+    allRows.forEach(r=>{
       const n=r.dataset.name;
       const txt=r.textContent.toLowerCase();
-      if(n.includes(q)||txt.includes(q)){
-        let score=2;
-        if(n.startsWith(q)) score=0;
-        else if(n.includes(q)) score=1;
-        matches.push({el:r,score,name:n});
+      const match=n.includes(q)||txt.includes(q);
+      r.hidden=!match;
+      if(match){
+        if(n.startsWith(q)) r.style.order='-3';
+        else if(n.includes(q)) r.style.order='-2';
+        else r.style.order='-1';
       }
     });
-    matches.sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name,'fr'));
-    searchResults.innerHTML='';
-    matches.forEach(m=>{
-      const clone=m.el.cloneNode(true);
-      clone.hidden=false;
-      searchResults.appendChild(clone);
+    document.querySelectorAll('.drug-cat').forEach(cat=>{
+      const vis=[...cat.querySelectorAll('.drug-row:not([hidden])')];
+      cat.hidden=vis.length===0;
+      let best=0;
+      vis.forEach(r=>{best=Math.min(best,parseInt(r.style.order)||0);});
+      cat.style.order=String(best);
     });
-    searchResults.style.display='';
   }
   // Filter + sort ND rows
   const ndSec=ndSection.querySelector('.nd-section');

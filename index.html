@@ -304,6 +304,37 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
 .nd-mol { color: var(--text); }
 .nd-cat { font-size: 0.7rem; color: var(--text-muted); margin-left: auto; background: var(--accent-light); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 
+/* CR Anest page */
+.cr-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg); padding: 12px 16px 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.cr-header h1 { font-size: 1.3rem; margin: 0; letter-spacing: -0.02em; }
+.cr-body { padding: 12px 16px 100px; }
+.cr-section { margin-bottom: 16px; }
+.cr-section h3 { font-size: 0.92rem; margin: 0 0 8px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.cr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-bottom: 10px; }
+.cr-grid label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+.cr-grid input, .cr-grid select { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card); color: var(--text); font: inherit; font-size: 0.82rem; }
+.cr-grid .full { grid-column: 1/-1; }
+.cr-drug-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.cr-drug-table th { text-align: left; padding: 4px 6px; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid var(--border); font-size: 0.72rem; }
+.cr-drug-table td { padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.cr-drug-table input { width: 100%; padding: 5px 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-card); color: var(--text); font: inherit; font-size: 0.78rem; }
+.cr-drug-table input:read-only { background: var(--accent-light); border-color: transparent; font-weight: 600; }
+.cr-drug-table .calc-cell { color: var(--accent); font-weight: 600; }
+.cr-monitor-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+.cr-monitor-table th { padding: 4px 3px; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid var(--border); font-size: 0.68rem; text-align: center; }
+.cr-monitor-table td { padding: 3px 2px; border-bottom: 1px solid var(--border); text-align: center; }
+.cr-monitor-table input { width: 100%; padding: 4px 2px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-card); color: var(--text); font: inherit; font-size: 0.75rem; text-align: center; min-width: 32px; }
+.cr-btn { padding: 6px 14px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent-light); color: var(--accent); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.cr-btn-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.cr-totals { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 0.82rem; }
+.cr-totals strong { color: var(--accent); }
+.cr-print-btn { padding: 6px 12px; border: none; border-radius: 6px; background: var(--accent); color: white; font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+
 /* Calc page */
 .calc-header {
   position: sticky; top: 0; z-index: 100;
@@ -387,6 +418,119 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
     </div>
   </div>
 
+  <div class="page" id="pageCR">
+    <div class="cr-header">
+      <h1>CR Anesthesie</h1>
+      <button class="cr-print-btn" onclick="copyCR()">Copier CR</button>
+    </div>
+    <div class="cr-body">
+
+      <div class="cr-section">
+        <h3>Patient</h3>
+        <div class="cr-grid">
+          <label>Nom<input id="crNom" placeholder="Nom du cheval"></label>
+          <label>Poids (kg)<input id="crPoids" type="number" value="500" min="50" max="1200" step="10" oninput="crCalcAll()"></label>
+          <label>Age<input id="crAge" placeholder="ex: 8 ans"></label>
+          <label>Race / Sexe<input id="crRace" placeholder="ex: SF / Hongre"></label>
+          <label>Date<input id="crDate" type="date"></label>
+          <label>ASA<select id="crASA"><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option></select></label>
+          <label class="full">Procedure<input id="crProc" placeholder="ex: Arthroscopie boulet ADG"></label>
+          <label>Chirurgien<input id="crChir" placeholder=""></label>
+          <label>Anesthesiste<input id="crAnest" placeholder=""></label>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Premedication</h3>
+        <div style="overflow-x:auto">
+        <table class="cr-drug-table" id="crPremed">
+          <tr><th>Molecule</th><th>Conc (mg/mL)</th><th>Dose (mg/kg)</th><th>Total (mg)</th><th>Volume (mL)</th><th>Heure</th></tr>
+          <tr><td><input value="Detomidine (Domosedan)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Romifidine (Sedivet)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Butorphanol (Torbugesic)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Acepromazine (Vetranquil)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Morphine"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Induction</h3>
+        <div style="overflow-x:auto">
+        <table class="cr-drug-table" id="crInduc">
+          <tr><th>Molecule</th><th>Conc (mg/mL)</th><th>Dose (mg/kg)</th><th>Total (mg)</th><th>Volume (mL)</th><th>Heure</th></tr>
+          <tr><td><input value="Diazepam (Valium)"></td><td><input value="5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Midazolam (Hypnovel)"></td><td><input value="5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Ketamine (Ketamidor)"></td><td><input value="100" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Propofol (PropoVet)"></td><td><input value="10" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Thiopental"></td><td><input value="25" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Entretien</h3>
+        <div class="cr-grid">
+          <label>Isoflurane (%)<input id="crISO" placeholder="ex: 1.2-1.5"></label>
+          <label>O2 (L/min)<input id="crO2" placeholder="ex: 8-10"></label>
+          <label>Fluides IV<input id="crFluides" placeholder="ex: RL 5 mL/kg/h"></label>
+          <label>Debit (mL/h)<input id="crDebitFluide" readonly class="calc-cell"></label>
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-muted);margin:4px 0 0">Entrer le debit en mL/kg/h dans le champ Fluides pour auto-calculer</p>
+      </div>
+
+      <div class="cr-section">
+        <h3>Bolus / CRI perop</h3>
+        <div style="overflow-x:auto">
+        <table class="cr-drug-table" id="crPerop">
+          <tr><th>Molecule</th><th>Conc (mg/mL)</th><th>Dose (mg/kg)</th><th>Total (mg)</th><th>Volume (mL)</th><th>Heure</th></tr>
+          <tr><td><input value="Ketamine bolus"></td><td><input value="100" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Dobutamine CRI"></td><td><input value="12.5" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Lidocaine bolus"></td><td><input value="16" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input value="Noradrenaline"></td><td><input value="1" class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+          <tr><td><input placeholder="Autre..."></td><td><input class="cr-conc"></td><td><input class="cr-dose" oninput="crCalcAll()"></td><td><input readonly class="calc-cell cr-total-mg"></td><td><input readonly class="calc-cell cr-total-ml"></td><td><input class="cr-heure" type="time"></td></tr>
+        </table>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Monitoring perop</h3>
+        <div style="overflow-x:auto">
+        <table class="cr-monitor-table" id="crMonitor">
+          <tr><th>Heure</th><th>FC</th><th>FR</th><th>PAS</th><th>PAM</th><th>PAD</th><th>SpO2</th><th>ETCO2</th><th>EtISO</th><th>T°</th><th>Notes</th></tr>
+        </table>
+        </div>
+        <div class="cr-btn-row">
+          <button class="cr-btn" onclick="addMonitorRow()">+ Ligne</button>
+          <button class="cr-btn" onclick="addMonitorRow(5)">+ 5 lignes</button>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Reveil</h3>
+        <div class="cr-grid">
+          <label>Heure extubation<input id="crExtub" type="time"></label>
+          <label>Heure debout<input id="crDebout" type="time"></label>
+          <label>Qualite<select id="crQualReveil"><option value="">--</option><option>1 - Excellent</option><option>2 - Bon</option><option>3 - Moyen</option><option>4 - Mauvais</option><option>5 - Tres mauvais</option></select></label>
+          <label>Nb tentatives<input id="crTentatives" type="number" min="1" max="20" placeholder=""></label>
+          <label class="full">Complications / Notes<input id="crComplic" placeholder="ex: nystagmus, myopathie, fracture..."></label>
+        </div>
+      </div>
+
+      <div class="cr-section">
+        <h3>Resume medicaments utilises</h3>
+        <div class="cr-totals" id="crTotals">Remplir les doses ci-dessus pour voir le resume.</div>
+      </div>
+
+      <div class="cr-section">
+        <div class="cr-btn-row">
+          <button class="cr-btn" onclick="resetCR()">Nouveau CR</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <div class="bottom-nav">
     <button class="nav-btn active" onclick="switchPage('pageFiches',this)">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -398,7 +542,11 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
     </button>
     <button class="nav-btn" onclick="switchPage('pageCalc',this)">
       <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="15" r="1" fill="currentColor"/><circle cx="9" cy="19" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/><circle cx="15" cy="19" r="1" fill="currentColor"/></svg>
-      Calcul dose
+      Calcul
+    </button>
+    <button class="nav-btn" onclick="switchPage('pageCR',this)">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      CR Anest
     </button>
   </div>
 </div>
@@ -2407,6 +2555,139 @@ function calculate(){
 
 calcDrug.addEventListener('change',calculate);
 calcWeight.addEventListener('input',calculate);
+
+// --- CR Anesthesie ---
+document.getElementById('crDate').valueAsDate=new Date();
+
+function crCalcAll(){
+  const w=parseFloat(document.getElementById('crPoids').value)||0;
+  document.querySelectorAll('#pageCR .cr-drug-table').forEach(table=>{
+    table.querySelectorAll('tr').forEach(row=>{
+      const dose=row.querySelector('.cr-dose');
+      if(!dose) return;
+      const conc=row.querySelector('.cr-conc');
+      const tmg=row.querySelector('.cr-total-mg');
+      const tml=row.querySelector('.cr-total-ml');
+      const d=parseFloat(dose.value)||0;
+      const c=parseFloat(conc?.value)||0;
+      if(d>0&&w>0){
+        const totalMg=d*w;
+        tmg.value=totalMg<1?totalMg.toFixed(2):totalMg.toFixed(1);
+        tml.value=c>0?(totalMg/c<1?(totalMg/c).toFixed(2):(totalMg/c).toFixed(1)):'—';
+      } else {
+        tmg.value='';
+        tml.value='';
+      }
+    });
+  });
+  updateTotals();
+}
+
+function updateTotals(){
+  const used=[];
+  document.querySelectorAll('#pageCR .cr-drug-table').forEach(table=>{
+    table.querySelectorAll('tr').forEach(row=>{
+      const nameInput=row.querySelector('td:first-child input');
+      const tmg=row.querySelector('.cr-total-mg');
+      const tml=row.querySelector('.cr-total-ml');
+      if(!nameInput||!tmg) return;
+      const name=nameInput.value.trim();
+      const mg=parseFloat(tmg.value);
+      const ml=parseFloat(tml.value);
+      if(name&&mg>0){
+        used.push({name,mg,ml:isNaN(ml)?null:ml});
+      }
+    });
+  });
+  const div=document.getElementById('crTotals');
+  if(used.length===0){
+    div.innerHTML='Remplir les doses ci-dessus pour voir le resume.';
+    return;
+  }
+  div.innerHTML='<strong>Medicaments utilises :</strong><br>'+used.map(u=>{
+    let s=`• ${u.name} : ${u.mg<1?u.mg.toFixed(2):u.mg.toFixed(1)} mg`;
+    if(u.ml!==null) s+=` (${u.ml<1?u.ml.toFixed(2):u.ml.toFixed(1)} mL)`;
+    return s;
+  }).join('<br>');
+}
+
+function addMonitorRow(n){
+  n=n||1;
+  const table=document.getElementById('crMonitor');
+  for(let i=0;i<n;i++){
+    const tr=document.createElement('tr');
+    const cols=['time','text','text','text','text','text','text','text','text','text','text'];
+    cols.forEach((type,idx)=>{
+      const td=document.createElement('td');
+      const inp=document.createElement('input');
+      if(idx===0) inp.type='time';
+      if(idx===10) inp.style.minWidth='60px';
+      td.appendChild(inp);
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  }
+}
+addMonitorRow(5);
+
+function copyCR(){
+  const v=id=>document.getElementById(id)?.value||'';
+  let txt=`CR ANESTHESIE\n`;
+  txt+=`Date: ${v('crDate')} | ASA: ${v('crASA')}\n`;
+  txt+=`Patient: ${v('crNom')} | ${v('crRace')} | ${v('crAge')} | ${v('crPoids')} kg\n`;
+  txt+=`Procedure: ${v('crProc')}\n`;
+  txt+=`Chirurgien: ${v('crChir')} | Anesthesiste: ${v('crAnest')}\n\n`;
+
+  ['crPremed','crInduc','crPerop'].forEach(tid=>{
+    const table=document.getElementById(tid);
+    const title=tid==='crPremed'?'PREMEDICATION':tid==='crInduc'?'INDUCTION':'BOLUS/CRI PEROP';
+    const lines=[];
+    table.querySelectorAll('tr').forEach(row=>{
+      const cells=row.querySelectorAll('td input');
+      if(!cells.length) return;
+      const name=cells[0]?.value?.trim();
+      const mg=cells[3]?.value;
+      const ml=cells[4]?.value;
+      const h=cells[5]?.value;
+      if(name&&mg) lines.push(`  ${name}: ${mg} mg${ml&&ml!=='—'?' ('+ml+' mL)':''}${h?' a '+h:''}`);
+    });
+    if(lines.length) txt+=`${title}\n${lines.join('\n')}\n\n`;
+  });
+
+  txt+=`ENTRETIEN\n  Isoflurane: ${v('crISO')}% | O2: ${v('crO2')} L/min\n  Fluides: ${v('crFluides')}\n\n`;
+
+  const monRows=[];
+  document.getElementById('crMonitor').querySelectorAll('tr').forEach((row,i)=>{
+    if(i===0) return;
+    const vals=[];
+    row.querySelectorAll('input').forEach(inp=>vals.push(inp.value));
+    if(vals.some(v=>v.trim())) monRows.push(vals);
+  });
+  if(monRows.length){
+    txt+=`MONITORING\nHeure | FC | FR | PAS | PAM | PAD | SpO2 | ETCO2 | EtISO | T° | Notes\n`;
+    monRows.forEach(r=>txt+=r.join(' | ')+'\n');
+    txt+='\n';
+  }
+
+  txt+=`REVEIL\n  Extubation: ${v('crExtub')} | Debout: ${v('crDebout')}\n  Qualite: ${v('crQualReveil')} | Tentatives: ${v('crTentatives')}\n  Complications: ${v('crComplic')}\n\n`;
+
+  txt+=document.getElementById('crTotals').innerText;
+
+  navigator.clipboard.writeText(txt).then(()=>alert('CR copie dans le presse-papier !'));
+}
+
+function resetCR(){
+  if(!confirm('Effacer tout le CR actuel ?')) return;
+  document.querySelectorAll('#pageCR input:not([type="number"])').forEach(i=>{if(i.id!=='crPoids')i.value='';});
+  document.querySelectorAll('#pageCR .cr-dose, #pageCR .cr-total-mg, #pageCR .cr-total-ml').forEach(i=>i.value='');
+  document.getElementById('crDate').valueAsDate=new Date();
+  document.getElementById('crASA').selectedIndex=0;
+  document.getElementById('crQualReveil').selectedIndex=0;
+  const mon=document.getElementById('crMonitor');
+  while(mon.rows.length>1) mon.deleteRow(1);
+  addMonitorRow(5);
+  updateTotals();
+}
 </script>
 </body>
 </html>

@@ -424,6 +424,8 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
       <select id="calcDrug"><option value="">-- Choisir --</option></select>
       <label>Poids du cheval (kg)</label>
       <input type="number" id="calcWeight" value="500" min="50" max="1200" step="10">
+      <label>Ma dose (mg/kg) <span style="font-weight:400;color:var(--text-muted);font-size:0.78rem">— optionnel, sinon dose de base</span></label>
+      <input type="number" id="calcCustomDose" min="0" step="any" placeholder="ex: 0.015">
       <div id="calcResult"></div>
     </div>
   </div>
@@ -435,7 +437,7 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
     </div>
     <div class="cr-tabs">
       <button class="cr-tab active" onclick="switchCRTab('crAnest',this)">Anesthesie</button>
-      <button class="cr-tab" onclick="switchCRTab('crLocoElodie',this)">Loco (Elodie)</button>
+      <button class="cr-tab" onclick="switchCRTab('crLocoElodie',this)">Loco</button>
     </div>
 
     <div class="cr-tab-content active" id="crAnest">
@@ -556,7 +558,7 @@ mark { background: #f9e79f; color: #1a1a1a; padding: 0 2px; border-radius: 2px; 
           <label>Date<input id="locoDate" type="date"></label>
           <label>Nom du cheval<input id="locoNom" placeholder=""></label>
           <label>Proprietaire<input id="locoProprio" placeholder=""></label>
-          <label>Consultant<input id="locoConsult" value="Elodie"></label>
+          <label>Consultant<select id="locoConsult"><option>Elodie</option><option>Maria</option></select></label>
           <label class="full">Interne<input id="locoInterne" placeholder=""></label>
         </div>
       </div>
@@ -2641,11 +2643,39 @@ function calculate(){
       <div class="warn">Verifier indication et voie avant administration.</div></div>`;
     return;
   }
+
+  const customDose=parseFloat(document.getElementById('calcCustomDose').value);
+  const hasCustom=!isNaN(customDose)&&customDose>0;
+
   const doseMin=d.dmin*w;
   const doseMax=d.dmax*w;
   const doseStr=doseMin===doseMax
     ? `${doseMin.toFixed(doseMin<1?2:1)} ${d.unit.split('/')[0]}`
     : `${doseMin.toFixed(doseMin<1?2:1)} - ${doseMax.toFixed(doseMax<1?2:1)} ${d.unit.split('/')[0]}`;
+
+  const poso=d.dmin===d.dmax
+    ? `${d.dmin} ${d.unit}`
+    : `${d.dmin} - ${d.dmax} ${d.unit}`;
+
+  let customBlock='';
+  if(hasCustom){
+    const cTotal=customDose*w;
+    const unitBase=d.unit.split('/')[0];
+    customBlock+=`<div style="border:2px solid var(--accent);border-radius:10px;padding:12px;margin-bottom:12px">`;
+    customBlock+=`<div class="detail" style="margin-bottom:4px"><strong>Ma dose : ${customDose} ${d.unit}</strong> | ${d.route}</div>`;
+    customBlock+=`<span class="big">${cTotal.toFixed(cTotal<1?2:1)} ${unitBase}</span>`;
+    customBlock+=`<div class="detail">Dose totale pour ${w} kg</div>`;
+    if(d.conc>0){
+      const cVol=cTotal/d.conc;
+      customBlock+=`<br><span class="big">${cVol.toFixed(cVol<1?2:1)} mL</span><div class="detail">Volume (concentration : ${d.conc} ${d.isUI?'UI':'mg'}/mL)</div>`;
+    }
+    if(d.tabs>0){
+      const cTab=cTotal/d.tabs;
+      const fmtTab=(v)=>Number.isInteger(v)?v:v.toFixed(1);
+      customBlock+=`<br><span class="big">${fmtTab(cTab)} ${d.tabUnit}</span><div class="detail">${d.tabUnit} de ${d.tabs} ${d.isUI?'UI':'mg'}</div>`;
+    }
+    customBlock+=`</div>`;
+  }
 
   let volStr='';
   if(d.conc>0){
@@ -2666,12 +2696,9 @@ function calculate(){
       : `<br><span class="big">${fmtTab(tMin)} - ${fmtTab(tMax)} ${d.tabUnit}</span><div class="detail">${d.tabUnit} de ${d.tabs} ${d.isUI?'UI':'mg'}</div>`;
   }
 
-  const poso=d.dmin===d.dmax
-    ? `${d.dmin} ${d.unit}`
-    : `${d.dmin} - ${d.dmax} ${d.unit}`;
-
-  let html=`<div class="calc-result">
-    <div class="detail" style="margin-bottom:4px"><strong>Posologie : ${poso}</strong> | ${d.route}</div>
+  let html=customBlock;
+  html+=`<div class="calc-result">
+    <div class="detail" style="margin-bottom:4px"><strong>Posologie de base : ${poso}</strong> | ${d.route}</div>
     <span class="big">${doseStr}</span>
     <div class="detail">Dose totale pour ${w} kg</div>
     ${volStr}${tabStr}`;
@@ -2681,8 +2708,9 @@ function calculate(){
   calcResult.innerHTML=html;
 }
 
-calcDrug.addEventListener('change',calculate);
+calcDrug.addEventListener('change',()=>{document.getElementById('calcCustomDose').value='';calculate();});
 calcWeight.addEventListener('input',calculate);
+document.getElementById('calcCustomDose').addEventListener('input',calculate);
 
 // --- CR pages ---
 document.getElementById('crDate').valueAsDate=new Date();
@@ -2837,7 +2865,7 @@ function copyLocoElodie(){
   txt+=`Date : ${v('locoDate')}\n`;
   txt+=`Nom du cheval : ${v('locoNom')}\n`;
   txt+=`Nom du proprietaire : ${v('locoProprio')}\n`;
-  txt+=`Consultant : ${v('locoConsult')}\n`;
+  txt+=`Consultant : ${sel('locoConsult')}\n`;
   txt+=`Interne : ${v('locoInterne')}\n\n`;
 
   txt+=`MOTIF DE CONSULTATION :\n${v('locoMotif')}\n\n`;
@@ -2890,7 +2918,7 @@ function copyLocoElodie(){
 function resetLocoElodie(){
   if(!confirm('Effacer tout le CR Loco ?')) return;
   document.querySelectorAll('#crLocoElodie input, #crLocoElodie textarea').forEach(i=>{
-    if(i.id==='locoConsult'){i.value='Elodie';return;}
+    if(i.id==='locoConsult') return;
     if(i.type==='date'){i.valueAsDate=new Date();return;}
     i.value='';
   });
